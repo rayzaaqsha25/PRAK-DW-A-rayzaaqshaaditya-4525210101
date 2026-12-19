@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar ke Rona Fest, festival musik dan seni yang merayakan suara serta karya lokal.">
+  <title>Rona Fest — Festival Musik &amp; Seni</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#beranda" aria-label="Rona Fest, ke beranda">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>rona <span class="brand-light">fest</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang festival</a>
+        <a class="nav-cta" href="#pendaftaran">Daftar tiket <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero container" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Festival musik &amp; seni independen</p>
+        <h1 id="page-title">Ruang untuk<br><span class="text-accent">bersuara.</span></h1>
+        <p class="hero-description">Satu hari penuh musik baru, karya visual, lokakarya, dan pertemuan komunitas kreatif lokal.</p>
+        <a class="button button-primary" href="#pendaftaran">Pilih tiket <span aria-hidden="true">↓</span></a>
+        <div class="event-meta" id="tentang">
+          <div><span class="meta-label">KAPAN</span><strong>Sabtu, 20 Maret 2027</strong></div>
+          <div><span class="meta-label">DI MANA</span><strong>Yogyakarta &amp; online</strong></div>
+        </div>
+      </div>
+
+      <aside class="event-art" aria-label="Ilustrasi panggung Rona Fest">
+        <div class="art-sun" aria-hidden="true"></div>
+        <div class="art-orbit orbit-one" aria-hidden="true"></div>
+        <div class="art-orbit orbit-two" aria-hidden="true"></div>
+        <div class="art-hill hill-back" aria-hidden="true"></div>
+        <div class="art-hill hill-front" aria-hidden="true"></div>
+        <span class="art-spark" aria-hidden="true">✳</span>
+        <div class="art-caption">
+          <span>MUSIK, SENI, DAN CERITA LOKAL</span>
+          <strong>Nada<br>&amp; warna.</strong>
+        </div>
+        <span class="art-index">01 — 03 / PANGGUNG &amp; RUANG KARYA</span>
+      </aside>
+    </section>
+
+    <section class="registration-section" id="pendaftaran" aria-labelledby="form-title">
+      <div class="container registration-layout">
+        <div class="section-intro">
+          <p class="eyebrow">Pendaftaran Rona Fest</p>
+          <h2 id="form-title">Rayakan musik<br>dan <span class="text-accent">karya.</span></h2>
+          <p>Pilih akses festival dan sesi yang ingin kamu nikmati. Tiket festival tersedia gratis dengan registrasi.</p>
+          <div class="seat-note"><span class="seat-dot" aria-hidden="true"></span> Kapasitas terbatas · Tiket gratis</div>
+        </div>
+
+        <form class="registration-form" id="event-form" action="/api/pendaftaran-event" method="post" enctype="multipart/form-data" novalidate>
+          <div class="form-heading">
+            <div>
+              <p class="eyebrow">RONA FEST 2027</p>
+              <h3>Formulir tiket</h3>
+            </div>
+            <span class="step-badge">01 <span>/ 01</span></span>
+          </div>
+
+          <div class="form-alert" id="form-alert" role="alert" aria-live="polite" hidden></div>
+
+          <div class="field">
+            <label for="full-name">Nama lengkap <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="full-name" name="nama" type="text" autocomplete="name" placeholder="Contoh: Aulia Putri" minlength="3" maxlength="60" required aria-describedby="name-hint name-error">
+            <small class="field-hint" id="name-hint">Gunakan nama yang akan tercantum pada tanda peserta.</small>
+            <small class="field-error" id="name-error" hidden>Nama wajib diisi minimal 3 karakter.</small>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Alamat email <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" maxlength="254" required aria-describedby="email-error">
+              <small class="field-error" id="email-error" hidden>Masukkan alamat email dengan format yang valid.</small>
+            </div>
+            <div class="field">
+              <label for="phone">Nomor telepon <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="phone" name="telepon" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" pattern="(\+62|62|0)8[1-9][0-9]{6,10}" title="Gunakan nomor Indonesia, contoh 081234567890 atau +6281234567890." required aria-describedby="phone-hint phone-error">
+              <small class="field-hint" id="phone-hint">Format Indonesia: 08…, 62…, atau +62…</small>
+              <small class="field-error" id="phone-error" hidden>Periksa nomor telepon Indonesia yang kamu masukkan.</small>
+            </div>
+          </div>
+
+          <fieldset class="field choice-field" id="attendance-group">
+            <legend>Cara mengikuti <span class="required-mark" aria-hidden="true">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice-card" for="attend-onsite">
+                <input id="attend-onsite" type="radio" name="kehadiran" value="onsite" required>
+                <span class="choice-icon" aria-hidden="true">⌂</span>
+                <span><strong>Datang langsung</strong><small>Area festival, Yogyakarta</small></span>
+              </label>
+              <label class="choice-card" for="attend-online">
+                <input id="attend-online" type="radio" name="kehadiran" value="online">
+                <span class="choice-icon" aria-hidden="true">↗</span>
+                <span><strong>Ikut online</strong><small>Siaran langsung via email</small></span>
+              </label>
+            </div>
+            <small class="field-error" id="attendance-error" hidden>Pilih salah satu cara mengikuti acara.</small>
+          </fieldset>
+
+          <div class="field">
+            <label for="ticket">Pilih paket peserta <span class="required-mark" aria-hidden="true">*</span></label>
+            <select id="ticket" name="paket" required aria-describedby="ticket-error">
+              <option value="" selected disabled>-- Pilih paket --</option>
+              <option value="inspirasi">Festival pass · akses satu hari</option>
+              <option value="kolaborasi">All access · festival + lokakarya</option>
+              <option value="online">Streaming · akses daring</option>
+            </select>
+            <small class="field-error" id="ticket-error" hidden>Pilih paket peserta sebelum melanjutkan.</small>
+          </div>
+
+          <fieldset class="field choice-field" id="sessions-group">
+            <legend>Sesi yang ingin kamu ikuti <span class="required-mark" aria-hidden="true">*</span></legend>
+            <p class="field-hint group-hint">Pilih minimal satu sesi.</p>
+            <div class="session-list">
+              <label class="check-option" for="session-brand">
+                <input id="session-brand" type="checkbox" name="sesi[]" value="cerita-brand">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span><strong>Panggung indie: suara baru</strong><small>09.30 — 10.30</small></span>
+              </label>
+              <label class="check-option" for="session-design">
+                <input id="session-design" type="checkbox" name="sesi[]" value="design-jam">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span><strong>Lokakarya zine &amp; poster</strong><small>11.00 — 12.30</small></span>
+              </label>
+              <label class="check-option" for="session-community">
+                <input id="session-community" type="checkbox" name="sesi[]" value="komunitas">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span><strong>Pasar karya lokal</strong><small>13.30 — 14.30</small></span>
+              </label>
+            </div>
+            <small class="field-error" id="sessions-error" hidden>Pilih minimal satu sesi acara.</small>
+          </fieldset>
+
+          <div class="field">
+            <label for="message">Penampil atau karya yang paling kamu nantikan?</label>
+            <textarea id="message" name="catatan" rows="4" maxlength="300" placeholder="Ceritakan singkat, bila ada..." aria-describedby="message-count"></textarea>
+            <small class="field-hint character-count" id="message-count">Maksimal 300 karakter.</small>
+          </div>
+
+          <div class="field upload-field">
+            <label for="attachment">Portofolio karya <span class="optional-mark">(opsional)</span></label>
+            <input id="attachment" name="lampiran" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" aria-describedby="upload-hint upload-error">
+            <small class="field-hint" id="upload-hint">PDF atau gambar JPG/PNG, maksimal 2 MB.</small>
+            <small class="field-error" id="upload-error" hidden>File harus berupa PDF/JPG/PNG dan berukuran maksimal 2 MB.</small>
+          </div>
+
+          <label class="consent-option" for="consent">
+            <input id="consent" name="persetujuan" type="checkbox" value="setuju" required>
+            <span class="custom-check" aria-hidden="true"></span>
+            <span>Saya menyetujui penggunaan data untuk keperluan registrasi acara. <span class="required-mark" aria-hidden="true">*</span></span>
+          </label>
+          <small class="field-error consent-error" id="consent-error" hidden>Persetujuan diperlukan untuk menyelesaikan pendaftaran.</small>
+
+          <div class="form-actions">
+            <button class="button button-primary submit-button" type="submit">Kirim pendaftaran <span aria-hidden="true">↗</span></button>
+            <button class="button button-reset" type="reset">Kosongkan form</button>
+          </div>
+          <p class="form-note">Data hanya divalidasi di browser pada demo ini dan tidak disimpan atau dikirim ke server.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand footer-brand" href="#beranda">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>rona <span class="brand-light">fest</span></span>
+      </a>
+      <p>Rona Fest — rayakan suara dan karya lokal.</p>
+      <a href="mailto:halo@ronafest.id">halo@ronafest.id</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector("#event-form");
+    const alertBox = document.querySelector("#form-alert");
+    const sessionCheckboxes = [...form.querySelectorAll('input[name="sesi[]"]')];
+    const fileInput = document.querySelector("#attachment");
+    const maxFileSize = 2 * 1024 * 1024;
+    const allowedFileTypes = ["application/pdf", "image/png", "image/jpeg"];
+
+    function updateSessionValidity() {
+      const hasSelection = sessionCheckboxes.some((checkbox) => checkbox.checked);
+      sessionCheckboxes[0].setCustomValidity(hasSelection ? "" : "Pilih minimal satu sesi acara.");
+    }
+
+    function updateFileValidity() {
+      const file = fileInput.files[0];
+      const isAllowed = !file || (allowedFileTypes.includes(file.type) && file.size <= maxFileSize);
+      fileInput.setCustomValidity(isAllowed ? "" : "File harus berupa PDF/JPG/PNG dan berukuran maksimal 2 MB.");
+    }
+
+    function setError(id, show) {
+      const error = document.querySelector(`#${id}`);
+      if (error) error.hidden = !show;
+    }
+
+    function updateInlineErrors() {
+      setError("name-error", !document.querySelector("#full-name").validity.valid);
+      setError("email-error", !document.querySelector("#email").validity.valid);
+      setError("phone-error", !document.querySelector("#phone").validity.valid);
+      setError("attendance-error", !form.querySelector('input[name="kehadiran"]:checked'));
+      setError("ticket-error", !document.querySelector("#ticket").validity.valid);
+      setError("sessions-error", !sessionCheckboxes.some((checkbox) => checkbox.checked));
+      setError("upload-error", !fileInput.validity.valid);
+      setError("consent-error", !document.querySelector("#consent").checked);
+    }
+
+    sessionCheckboxes.forEach((checkbox) => checkbox.addEventListener("change", updateSessionValidity));
+    fileInput.addEventListener("change", updateFileValidity);
+
+    form.addEventListener("input", () => {
+      if (form.classList.contains("was-validated")) updateInlineErrors();
+      alertBox.hidden = true;
+    });
+
+    form.addEventListener("change", () => {
+      if (form.classList.contains("was-validated")) updateInlineErrors();
+      alertBox.hidden = true;
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      updateSessionValidity();
+      updateFileValidity();
+      form.classList.add("was-validated");
+
+      if (!form.checkValidity()) {
+        updateInlineErrors();
+        alertBox.textContent = "Pendaftaran belum bisa dikirim. Periksa kembali isian yang ditandai.";
+        alertBox.hidden = false;
+        form.querySelector(":invalid").focus();
+        return;
+      }
+
+      updateInlineErrors();
+      alertBox.textContent = "Semua isian valid. Ini masih demo: data belum dikirim atau disimpan.";
+      alertBox.classList.add("form-alert-success");
+      alertBox.hidden = false;
+    });
+
+    form.addEventListener("reset", () => {
+      window.setTimeout(() => {
+        form.classList.remove("was-validated");
+        alertBox.hidden = true;
+        alertBox.classList.remove("form-alert-success");
+        sessionCheckboxes[0].setCustomValidity("");
+        fileInput.setCustomValidity("");
+        document.querySelectorAll(".field-error").forEach((error) => { error.hidden = true; });
+      });
+    });
+  </script>
+</body>
+</html>

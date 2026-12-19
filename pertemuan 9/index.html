@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard akademik Institut Nusa Cendekia untuk memantau capaian dan status mahasiswa.">
+  <title>Dashboard Akademik — Institut Nusa Cendekia</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header bg-primary text-white py-4">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <a class="brand text-white text-decoration-none" href="#beranda">
+            <span class="brand-mark" aria-hidden="true">NC</span>
+            <span>Institut Nusa Cendekia</span>
+          </a>
+          <p class="header-caption text-white-50 mb-0 mt-2">Pusat pemantauan kemajuan akademik mahasiswa</p>
+        </div>
+        <div class="header-meta d-flex align-items-center gap-3">
+          <span class="semester-badge badge rounded-pill text-bg-light">Semester Ganjil 2026/2027</span>
+          <span class="header-date text-white-50">Diperbarui 8 Desember 2026</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="container py-5" aria-labelledby="dashboard-title">
+      <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
+        <div>
+          <p class="section-kicker text-uppercase fw-semibold mb-2">Ringkasan akademik</p>
+          <h1 class="h2 fw-bold mb-1" id="dashboard-title">Dashboard mahasiswa</h1>
+          <p class="text-secondary mb-0">Pantau aktivitas akademik dan tindak lanjut pembimbing.</p>
+        </div>
+        <a class="btn btn-primary shadow-sm" href="#data-mahasiswa">Lihat data mahasiswa <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="row g-3 mb-5" aria-label="Statistik akademik">
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="card stat-card h-100 border-0 shadow-sm">
+            <div class="card-body d-flex align-items-start justify-content-between">
+              <div>
+                <p class="stat-label text-secondary mb-2">Total mahasiswa</p>
+                <p class="stat-value mb-1">1.248</p>
+                <span class="stat-note text-success">↑ 4,8% dari semester lalu</span>
+              </div>
+              <span class="stat-icon icon-blue" aria-hidden="true">01</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="card stat-card h-100 border-0 shadow-sm">
+            <div class="card-body d-flex align-items-start justify-content-between">
+              <div>
+                <p class="stat-label text-secondary mb-2">Mahasiswa aktif</p>
+                <p class="stat-value mb-1">1.106</p>
+                <span class="stat-note text-secondary">88,6% dari total mahasiswa</span>
+              </div>
+              <span class="stat-icon icon-green" aria-hidden="true">02</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="card stat-card h-100 border-0 shadow-sm">
+            <div class="card-body d-flex align-items-start justify-content-between">
+              <div>
+                <p class="stat-label text-secondary mb-2">Rata-rata IPK</p>
+                <p class="stat-value mb-1">3,42</p>
+                <span class="stat-note text-success">↑ 0,12 poin semester ini</span>
+              </div>
+              <span class="stat-icon icon-gold" aria-hidden="true">03</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="card stat-card h-100 border-0 shadow-sm">
+            <div class="card-body d-flex align-items-start justify-content-between">
+              <div>
+                <p class="stat-label text-secondary mb-2">Perlu bimbingan</p>
+                <p class="stat-value mb-1">18</p>
+                <span class="stat-note text-danger">Perlu ditindaklanjuti</span>
+              </div>
+              <span class="stat-icon icon-red" aria-hidden="true">04</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <section class="student-section" id="data-mahasiswa" aria-labelledby="student-title">
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1" id="student-title">Data mahasiswa</h2>
+            <p class="text-secondary small mb-0">Daftar contoh untuk pemantauan pembimbing akademik.</p>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge rounded-pill text-bg-primary">10 data</span>
+            <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#guideModal">Panduan status</button>
+          </div>
+        </div>
+
+        <div class="table-responsive rounded-3 shadow-sm">
+          <table class="table table-striped table-hover align-middle mb-0">
+            <caption class="visually-hidden">Data akademik contoh sepuluh mahasiswa Institut Nusa Cendekia</caption>
+            <thead class="table-primary">
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">NIM</th>
+                <th scope="col">Nama mahasiswa</th>
+                <th scope="col">Program studi</th>
+                <th scope="col">IPK</th>
+                <th scope="col">SKS</th>
+                <th scope="col">Status</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">01</th><td>26104018</td><td class="student-name">Nadia Putri Maharani</td><td>Informatika</td><td>3,82</td><td>42</td><td><span class="badge text-bg-success">Aktif</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Nadia Putri Maharani" data-nim="26104018" data-major="Informatika" data-gpa="3,82" data-sks="42" data-status="Aktif">Detail</button></td>
+              </tr>
+              <tr>
+                <th scope="row">02</th><td>26104027</td><td class="student-name">Rafi Aditya Pratama</td><td>Sistem Informasi</td><td>3,61</td><td>42</td><td><span class="badge text-bg-success">Aktif</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Rafi Aditya Pratama" data-nim="26104027" data-major="Sistem Informasi" data-gpa="3,61" data-sks="42" data-status="Aktif">Detail</button></td>
+              </tr>
+              <tr>
+                <th scope="row">03</th><td>25103054</td><td class="student-name">Salsabila Nur Aini</td><td>Manajemen</td><td>3,74</td><td>78</td><td><span class="badge text-bg-success">Aktif</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Salsabila Nur Aini" data-nim="25103054" data-major="Manajemen" data-gpa="3,74" data-sks="78" data-status="Aktif">Detail</button></td>
+              </tr>
+              <tr>
+                <th scope="row">04</th><td>25103069</td><td class="student-name">Dimas Bagaskara</td><td>Akuntansi</td><td>2,81</td><td>72</td><td><span class="badge text-bg-warning">Bimbingan</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Dimas Bagaskara" data-nim="25103069" data-major="Akuntansi" data-gpa="2,81" data-sks="72" data-status="Bimbingan">Detail</button></td>
+              </tr>
+              <tr>
+                <th scope="row">05</th><td>24102031</td><td class="student-name">Intan Permata Sari</td><td>Psikologi</td><td>3,91</td><td>116</td><td><span class="badge text-bg-success">Aktif</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Intan Permata Sari" data-nim="24102031" data-major="Psikologi" data-gpa="3,91" data-sks="116" data-status="Aktif">Detail</button></td>
+              </tr>
+              <tr>
+                <th scope="row">06</th><td>25103082</td><td class="student-name">Fajar Ramadhan</td><td>Informatika</td><td>2,74</td><td>68</td><td><span class="badge text-bg-warning">Bimbingan</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Fajar Ramadhan" data-nim="25103082" data-major="Informatika" data-gpa="2,74" data-sks="68" data-status="Bimbingan">Detail</button></td>
+              </tr>
+              <tr>
+                <th scope="row">07</th><td>24102046</td><td class="student-name">Keisha Ayu Lestari</td><td>Ilmu Komunikasi</td><td>3,55</td><td>110</td><td><span class="badge text-bg-success">Aktif</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Keisha Ayu Lestari" data-nim="24102046" data-major="Ilmu Komunikasi" data-gpa="3,55" data-sks="110" data-status="Aktif">Detail</button></td>
+              </tr>
+              <tr>
+                <th scope="row">08</th><td>25103097</td><td class="student-name">Yoga Mahendra</td><td>Manajemen</td><td>3,18</td><td>72</td><td><span class="badge text-bg-secondary">Cuti</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Yoga Mahendra" data-nim="25103097" data-major="Manajemen" data-gpa="3,18" data-sks="72" data-status="Cuti">Detail</button></td>
+              </tr>
+              <tr>
+                <th scope="row">09</th><td>26104033</td><td class="student-name">Alya Rahmawati</td><td>Akuntansi</td><td>3,68</td><td>42</td><td><span class="badge text-bg-success">Aktif</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Alya Rahmawati" data-nim="26104033" data-major="Akuntansi" data-gpa="3,68" data-sks="42" data-status="Aktif">Detail</button></td>
+              </tr>
+              <tr>
+                <th scope="row">10</th><td>24102058</td><td class="student-name">Bima Satya Nugraha</td><td>Sistem Informasi</td><td>3,42</td><td>114</td><td><span class="badge text-bg-success">Aktif</span></td><td><button class="btn btn-outline-primary btn-sm student-detail" type="button" data-bs-toggle="modal" data-bs-target="#studentModal" data-name="Bima Satya Nugraha" data-nim="24102058" data-major="Sistem Informasi" data-gpa="3,42" data-sks="114" data-status="Aktif">Detail</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note text-secondary small mt-3 mb-0"><span class="note-dot" aria-hidden="true"></span> Data pada halaman ini merupakan data fiktif untuk demonstrasi.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer bg-dark text-white py-4">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+      <p class="mb-0">Institut Nusa Cendekia · Dashboard Akademik</p>
+      <p class="mb-0 text-white-50">© 2026 · Data demonstrasi</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="studentModal" tabindex="-1" aria-labelledby="studentModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <div>
+            <p class="section-kicker text-uppercase fw-semibold mb-1">Profil akademik</p>
+            <h2 class="modal-title fs-5 fw-bold" id="studentModalTitle">Nama mahasiswa</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <dl class="student-profile mb-0">
+            <div><dt>NIM</dt><dd id="modal-nim"></dd></div>
+            <div><dt>Program studi</dt><dd id="modal-major"></dd></div>
+            <div><dt>IPK</dt><dd id="modal-gpa"></dd></div>
+            <div><dt>Total SKS</dt><dd id="modal-sks"></dd></div>
+            <div><dt>Status</dt><dd id="modal-status"></dd></div>
+          </dl>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+    const studentModal = document.querySelector("#studentModal");
+
+    studentModal.addEventListener("show.bs.modal", (event) => {
+      const button = event.relatedTarget;
+      document.querySelector("#studentModalTitle").textContent = button.dataset.name;
+      document.querySelector("#modal-nim").textContent = button.dataset.nim;
+      document.querySelector("#modal-major").textContent = button.dataset.major;
+      document.querySelector("#modal-gpa").textContent = button.dataset.gpa;
+      document.querySelector("#modal-sks").textContent = button.dataset.sks;
+      document.querySelector("#modal-status").textContent = button.dataset.status;
+    });
+  </script>
+  <div class="modal fade" id="guideModal" tabindex="-1" aria-labelledby="guideModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <div>
+            <p class="section-kicker text-uppercase fw-semibold mb-1">Keterangan</p>
+            <h2 class="modal-title fs-5 fw-bold" id="guideModalTitle">Panduan status akademik</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="status-guide list-unstyled mb-0">
+            <li><span class="badge text-bg-success">Aktif</span><span>Mahasiswa terdaftar dan mengikuti kegiatan akademik.</span></li>
+            <li><span class="badge text-bg-warning">Bimbingan</span><span>Perlu tindak lanjut pembimbing akademik.</span></li>
+            <li><span class="badge text-bg-secondary">Cuti</span><span>Sedang mengambil cuti akademik.</span></li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

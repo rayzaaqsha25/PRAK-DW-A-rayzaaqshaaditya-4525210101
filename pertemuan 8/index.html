@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar kelas analisis data praktis di DataRakit Academy. Belajar spreadsheet, SQL, dan dashboard dengan proyek nyata.">
+  <title>DataRakit Academy — Daftar Kelas Analisis Data</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="#beranda" aria-label="DataRakit Academy, ke beranda">
+        <span class="brand-mark" aria-hidden="true">DR</span>
+        <span>DataRakit<span class="brand-light">Academy</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="#program">Program</a>
+        <a href="#pendaftaran">Pendaftaran</a>
+        <a class="nav-cta" href="#pendaftaran">Ambil kelas <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Kelas keterampilan data · Belajar dari praktik</p>
+        <h1>Ubah data<br>jadi <span class="text-accent">keputusan.</span></h1>
+        <p class="hero-description">Kelas singkat untuk membaca angka, merapikan spreadsheet, dan membangun dashboard yang benar-benar dipakai.</p>
+        <a class="button button-primary" href="#program">Lihat program <span aria-hidden="true">↓</span></a>
+        <div class="hero-note">
+          <span class="note-line" aria-hidden="true"></span>
+          <span>Belajar bareng mentor, pulang bawa proyek.</span>
+        </div>
+      </div>
+
+      <aside class="hero-art" aria-label="Ilustrasi dashboard analisis data">
+        <div class="chart-grid" aria-hidden="true"></div>
+        <div class="chart-card chart-card-main" aria-hidden="true">
+          <span class="chart-label">PERFORMA BULANAN</span>
+          <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="chart-line"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="chart-card chart-card-stat" aria-hidden="true">
+          <span class="chart-label">DATA SIAP</span>
+          <strong>+28%</strong>
+          <span class="stat-caption">lebih mudah dibaca</span>
+        </div>
+        <span class="art-caption">Temukan<br>polanya.</span>
+        <span class="art-index">DATA → INSIGHT → AKSI</span>
+      </aside>
+    </section>
+
+    <section class="program-section section-space" id="program">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Pilih jalur belajarmu</p>
+            <h2>Mulai dari<br>yang paling perlu.</h2>
+          </div>
+          <p class="section-intro">Kurikulum berbasis kasus kerja sehari-hari. Tidak perlu pengalaman coding untuk mulai.</p>
+        </div>
+
+        <div class="program-grid">
+          <article class="program-card">
+            <span class="program-number">01 / VISUALISASI</span>
+            <span class="program-icon" aria-hidden="true">▥</span>
+            <h3>Dashboard Data</h3>
+            <p>Susun metrik penting, pilih grafik yang tepat, dan ceritakan temuanmu lewat dashboard interaktif.</p>
+            <span class="program-meta">4 minggu · Pemula</span>
+          </article>
+          <article class="program-card">
+            <span class="program-number">02 / SPREADSHEET</span>
+            <span class="program-icon" aria-hidden="true">▤</span>
+            <h3>Spreadsheet Bisnis</h3>
+            <p>Rapikan data, gunakan formula penting, dan buat laporan yang menghemat waktu tim.</p>
+            <span class="program-meta">3 minggu · Pemula</span>
+          </article>
+          <article class="program-card">
+            <span class="program-number">03 / QUERY</span>
+            <span class="program-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>SQL Praktis</h3>
+            <p>Ambil dan gabungkan data dari tabel menggunakan query yang mudah dipahami.</p>
+            <span class="program-meta">5 minggu · Dasar SQL</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="enrollment-section" id="pendaftaran" aria-labelledby="form-title">
+      <div class="container enrollment-layout">
+        <aside class="course-summary">
+          <p class="eyebrow">Pendaftaran kelas</p>
+          <h2>Langkah kecil,<br><span class="text-accent">skill baru.</span></h2>
+          <p class="summary-copy">Pilih program dan jadwal. Setelah pembayaran, unggah bukti transfer agar tim kami dapat memeriksa pendaftaran.</p>
+
+          <div class="summary-panel">
+            <span class="summary-label">YANG AKAN KAMU DAPATKAN</span>
+            <ul>
+              <li>Mentor praktisi dan sesi tanya jawab</li>
+              <li>Dataset latihan dan template laporan</li>
+              <li>Proyek akhir untuk portofolio</li>
+            </ul>
+          </div>
+
+          <div class="price-panel" aria-live="polite">
+            <span class="summary-label">ESTIMASI BIAYA</span>
+            <strong id="fee-amount">Pilih program</strong>
+            <small id="fee-note">Biaya final dikonfirmasi sebelum kelas dimulai.</small>
+          </div>
+        </aside>
+
+        <form class="registration-form" id="course-form" action="/api/pendaftaran-kursus" method="post" enctype="multipart/form-data" novalidate>
+          <div class="form-heading">
+            <div>
+              <p class="eyebrow">DATARAKIT ACADEMY</p>
+              <h3>Formulir peserta</h3>
+            </div>
+            <span class="step-badge">01 <span>/ 01</span></span>
+          </div>
+
+          <div class="form-alert" id="form-alert" role="alert" aria-live="polite" hidden></div>
+
+          <div class="field">
+            <label for="full-name">Nama lengkap <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="full-name" name="nama" type="text" autocomplete="name" placeholder="Contoh: Raka Pratama" minlength="3" maxlength="60" required aria-describedby="name-hint name-error">
+            <small class="field-hint" id="name-hint">Masukkan nama yang akan digunakan pada sertifikat.</small>
+            <small class="field-error" id="name-error" hidden>Nama wajib diisi minimal 3 karakter.</small>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Alamat email <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" maxlength="254" required aria-describedby="email-error">
+              <small class="field-error" id="email-error" hidden>Masukkan alamat email dengan format yang valid.</small>
+            </div>
+            <div class="field">
+              <label for="phone">Nomor telepon <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="phone" name="telepon" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" pattern="(\+62|62|0)8[1-9][0-9]{6,10}" title="Gunakan nomor Indonesia, contoh 081234567890." required aria-describedby="phone-hint phone-error">
+              <small class="field-hint" id="phone-hint">Gunakan nomor telepon Indonesia yang aktif.</small>
+              <small class="field-error" id="phone-error" hidden>Periksa nomor telepon Indonesia yang kamu masukkan.</small>
+            </div>
+          </div>
+
+          <fieldset class="field choice-field" id="program-group">
+            <legend>Pilih program utama <span class="required-mark" aria-hidden="true">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice-card" for="program-dashboard">
+                <input id="program-dashboard" type="radio" name="program" value="dashboard" data-price="1250000" required>
+                <span><strong>Dashboard Data</strong><small>4 minggu · Rp1.250.000</small></span>
+              </label>
+              <label class="choice-card" for="program-spreadsheet">
+                <input id="program-spreadsheet" type="radio" name="program" value="spreadsheet" data-price="850000">
+                <span><strong>Spreadsheet Bisnis</strong><small>3 minggu · Rp850.000</small></span>
+              </label>
+              <label class="choice-card" for="program-sql">
+                <input id="program-sql" type="radio" name="program" value="sql" data-price="1450000">
+                <span><strong>SQL Praktis</strong><small>5 minggu · Rp1.450.000</small></span>
+              </label>
+            </div>
+            <small class="field-error" id="program-error" hidden>Pilih satu program utama.</small>
+          </fieldset>
+
+          <fieldset class="field choice-field" id="topics-group">
+            <legend>Topik pendamping <span class="required-mark" aria-hidden="true">*</span></legend>
+            <p class="field-hint group-hint">Pilih minimal satu topik yang ingin diperdalam.</p>
+            <div class="topic-list">
+              <label class="check-option" for="topic-cleaning">
+                <input id="topic-cleaning" type="checkbox" name="topik[]" value="data-cleaning">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span>Membersihkan data</span>
+              </label>
+              <label class="check-option" for="topic-storytelling">
+                <input id="topic-storytelling" type="checkbox" name="topik[]" value="data-storytelling">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span>Data storytelling</span>
+              </label>
+              <label class="check-option" for="topic-automation">
+                <input id="topic-automation" type="checkbox" name="topik[]" value="automation">
+                <span class="custom-check" aria-hidden="true"></span>
+                <span>Otomatisasi laporan</span>
+              </label>
+            </div>
+            <small class="field-error" id="topics-error" hidden>Pilih minimal satu topik pendamping.</small>
+          </fieldset>
+
+          <div class="field">
+            <label for="schedule">Pilih jadwal kelas <span class="required-mark" aria-hidden="true">*</span></label>
+            <select id="schedule" name="jadwal" required aria-describedby="schedule-error">
+              <option value="" selected disabled>-- Pilih jadwal --</option>
+              <option value="weekday">Hari kerja · Selasa &amp; Kamis, 19.00</option>
+              <option value="weekend">Akhir pekan · Sabtu, 09.00</option>
+            </select>
+            <small class="field-error" id="schedule-error" hidden>Pilih salah satu jadwal kelas.</small>
+          </div>
+
+          <div class="field">
+            <label for="goals">Apa yang ingin kamu capai dari kelas ini?</label>
+            <textarea id="goals" name="tujuan" rows="3" maxlength="350" placeholder="Contoh: ingin membuat laporan penjualan lebih mudah dibaca." aria-describedby="goals-count"></textarea>
+            <small class="field-hint character-count" id="goals-count">Maksimal 350 karakter.</small>
+          </div>
+
+          <div class="field upload-field">
+            <label for="payment-proof">Unggah bukti pembayaran <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="payment-proof" name="bukti_pembayaran" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required aria-describedby="payment-hint payment-error">
+            <small class="field-hint" id="payment-hint">PDF/JPG/PNG, maksimal 2 MB. Untuk demo, gunakan file contoh—jangan unggah bukti transfer asli.</small>
+            <small class="field-error" id="payment-error" hidden>Unggah file PDF/JPG/PNG yang valid dengan ukuran maksimal 2 MB.</small>
+          </div>
+
+          <label class="consent-option" for="consent">
+            <input id="consent" name="persetujuan" type="checkbox" value="setuju" required>
+            <span class="custom-check" aria-hidden="true"></span>
+            <span>Saya menyetujui data digunakan untuk administrasi kelas DataRakit. <span class="required-mark" aria-hidden="true">*</span></span>
+          </label>
+          <small class="field-error consent-error" id="consent-error" hidden>Persetujuan diperlukan untuk melanjutkan.</small>
+
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">Kirim pendaftaran <span aria-hidden="true">↗</span></button>
+            <button class="button button-secondary" type="button" id="estimate-button">Hitung biaya</button>
+            <button class="button button-reset" type="reset">Kosongkan</button>
+          </div>
+          <p class="form-note">Demo front-end: data dan file tidak dikirim atau disimpan. Gunakan bukti pembayaran contoh saja.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <a class="brand footer-brand" href="#beranda">
+        <span class="brand-mark" aria-hidden="true">DR</span>
+        <span>DataRakit<span class="brand-light">Academy</span></span>
+      </a>
+      <p>Belajar dari data. Bergerak dengan yakin.</p>
+      <span class="copyright">© 2026 DataRakit Academy</span>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.querySelector("#course-form");
+    const alertBox = document.querySelector("#form-alert");
+    const nameInput = document.querySelector("#full-name");
+    const topicCheckboxes = [...form.querySelectorAll('input[name="topik[]"]')];
+    const fileInput = document.querySelector("#payment-proof");
+    const maxFileSize = 2 * 1024 * 1024;
+    const allowedExtensions = [".pdf", ".png", ".jpg", ".jpeg"];
+    const allowedMimeTypes = ["application/pdf", "image/png", "image/jpeg"];
+
+    function updateNameValidity() {
+      const trimmedLength = nameInput.value.trim().length;
+      nameInput.setCustomValidity(trimmedLength >= 3 ? "" : "Nama wajib diisi minimal 3 karakter.");
+    }
+
+    function updateTopicValidity() {
+      const hasSelection = topicCheckboxes.some((checkbox) => checkbox.checked);
+      topicCheckboxes[0].setCustomValidity(hasSelection ? "" : "Pilih minimal satu topik pendamping.");
+    }
+
+    function updateFileValidity() {
+      const file = fileInput.files[0];
+      if (!file) {
+        fileInput.setCustomValidity("");
+        return;
+      }
+
+      const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
+      const validType = allowedExtensions.includes(extension) && allowedMimeTypes.includes(file.type);
+      const valid = validType && file.size <= maxFileSize;
+      fileInput.setCustomValidity(valid ? "" : "Unggah PDF/JPG/PNG maksimal 2 MB.");
+    }
+
+    function setError(id, show) {
+      document.querySelector(`#${id}`).hidden = !show;
+    }
+
+    function updateInlineErrors() {
+      setError("name-error", !nameInput.validity.valid);
+      setError("email-error", !document.querySelector("#email").validity.valid);
+      setError("phone-error", !document.querySelector("#phone").validity.valid);
+      setError("program-error", !form.querySelector('input[name="program"]:checked'));
+      setError("topics-error", !topicCheckboxes.some((checkbox) => checkbox.checked));
+      setError("schedule-error", !document.querySelector("#schedule").validity.valid);
+      setError("payment-error", !fileInput.validity.valid);
+      setError("consent-error", !document.querySelector("#consent").checked);
+    }
+
+    function updateFees() {
+      const selectedProgram = form.querySelector('input[name="program"]:checked');
+      const amount = document.querySelector("#fee-amount");
+      const note = document.querySelector("#fee-note");
+      if (!selectedProgram) {
+        amount.textContent = "Pilih program";
+        note.textContent = "Pilih program utama untuk melihat estimasi biaya.";
+        return;
+      }
+
+      const price = Number(selectedProgram.dataset.price);
+      amount.textContent = new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(price);
+      note.textContent = "Estimasi untuk program yang dipilih.";
+    }
+
+    topicCheckboxes.forEach((checkbox) => checkbox.addEventListener("change", updateTopicValidity));
+    fileInput.addEventListener("change", updateFileValidity);
+    form.querySelectorAll('input[name="program"]').forEach((radio) => {
+      radio.addEventListener("change", updateFees);
+    });
+
+    form.addEventListener("input", () => {
+      updateNameValidity();
+      updateFileValidity();
+      if (form.classList.contains("was-validated")) updateInlineErrors();
+      alertBox.hidden = true;
+      document.querySelector("#goals-count").textContent = `${document.querySelector("#goals").value.length}/350 karakter.`;
+    });
+
+    form.addEventListener("change", () => {
+      if (form.classList.contains("was-validated")) updateInlineErrors();
+      alertBox.hidden = true;
+    });
+
+    document.querySelector("#estimate-button").addEventListener("click", updateFees);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      updateNameValidity();
+      updateTopicValidity();
+      updateFileValidity();
+      form.classList.add("was-validated");
+
+      if (!form.checkValidity()) {
+        updateInlineErrors();
+        alertBox.classList.remove("form-alert-success");
+        alertBox.textContent = "Pendaftaran belum bisa dilanjutkan. Periksa kembali isian yang ditandai.";
+        alertBox.hidden = false;
+        const invalidField = form.querySelector(":invalid");
+        if (invalidField) invalidField.focus();
+        return;
+      }
+
+      updateInlineErrors();
+      alertBox.classList.add("form-alert-success");
+      alertBox.textContent = "Semua isian valid. Ini demo front-end; data dan file belum dikirim atau disimpan.";
+      alertBox.hidden = false;
+    });
+
+    form.addEventListener("reset", () => {
+      window.setTimeout(() => {
+        form.classList.remove("was-validated");
+        alertBox.hidden = true;
+        alertBox.classList.remove("form-alert-success");
+        nameInput.setCustomValidity("");
+        topicCheckboxes[0].setCustomValidity("");
+        fileInput.setCustomValidity("");
+        document.querySelectorAll(".field-error").forEach((error) => { error.hidden = true; });
+        document.querySelector("#goals-count").textContent = "Maksimal 350 karakter.";
+        document.querySelector("#fee-amount").textContent = "Pilih program";
+        document.querySelector("#fee-note").textContent = "Biaya final dikonfirmasi sebelum kelas dimulai.";
+      });
+    });
+  </script>
+</body>
+</html>

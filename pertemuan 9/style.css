@@ -1,0 +1,277 @@
+:root {
+  --ink: #1b2b47;
+  --muted: #6c7b91;
+  --canvas: #f3f6fa;
+  --blue: #204e86;
+  --line: #e3e9f1;
+}
+
+body {
+  min-width: 320px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.site-header {
+  background: linear-gradient(115deg, #17365f, #285b91) !important;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.1px;
+}
+
+.brand-mark {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+}
+
+.header-caption {
+  margin-left: 47px;
+  font-size: 12px;
+}
+
+.header-meta {
+  font-size: 11px;
+}
+
+.semester-badge {
+  padding: 8px 11px;
+  color: #244b78 !important;
+  font-weight: 600;
+}
+
+.header-date {
+  white-space: nowrap;
+}
+
+.section-kicker {
+  color: #5578a0;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.stat-card {
+  min-height: 132px;
+  border-radius: 10px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.65rem 1.25rem rgb(28 54 88 / 10%) !important;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-value {
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.stat-note {
+  font-size: 10px;
+}
+
+.stat-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.icon-blue {
+  background: #e7eff9;
+  color: #315f92;
+}
+
+.icon-green {
+  background: #e7f4ed;
+  color: #32815c;
+}
+
+.icon-gold {
+  background: #fff4dc;
+  color: #9c6e19;
+}
+
+.icon-red {
+  background: #fbe9e9;
+  color: #ac4d52;
+}
+
+.student-section {
+  scroll-margin-top: 24px;
+}
+
+.student-section .table-responsive {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.student-section table {
+  min-width: 930px;
+  color: #33435a;
+  font-size: 12px;
+}
+
+.student-section thead th {
+  padding: 13px 15px;
+  color: #274c77;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+}
+
+.student-section tbody th,
+.student-section tbody td {
+  padding: 12px 15px;
+  white-space: nowrap;
+}
+
+.student-name {
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+.student-section .badge {
+  min-width: 76px;
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.student-section .btn {
+  min-width: 54px;
+}
+
+.table-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.note-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5884b3;
+}
+
+.site-footer {
+  background: #17243a !important;
+  font-size: 11px;
+}
+
+.student-profile {
+  display: grid;
+  gap: 0;
+}
+
+.student-profile div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.student-profile div:last-child {
+  border-bottom: 0;
+}
+
+.student-profile dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.student-profile dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.status-guide {
+  display: grid;
+  gap: 14px;
+}
+
+.status-guide li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #43536b;
+  font-size: 12px;
+}
+
+.status-guide .badge {
+  min-width: 76px;
+}
+
+@media (max-width: 575.98px) {
+  .site-header {
+    padding-block: 18px !important;
+  }
+
+  .header-caption {
+    margin-left: 0;
+  }
+
+  .header-meta {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 8px !important;
+  }
+
+  .semester-badge {
+    font-size: 10px;
+  }
+
+  .header-date {
+    font-size: 10px;
+  }
+
+  main > .container {
+    padding-top: 30px !important;
+    padding-bottom: 42px !important;
+  }
+
+  .stat-card {
+    min-height: 118px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
